@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOOL</title>
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body data-theme="light">
+    <div class="dashboard-container">
+        <!-- Vertical Nav Rail -->
+        <nav class="nav-rail">
+            <div class="nav-links" style="margin-top: 2rem;">
+                <button class="nav-item active" data-tab="single" title="Single Code">
+                    <span class="material-symbols-outlined">description</span>
+                </button>
+                <button class="nav-item" data-tab="bulk" title="Bulk Generate">
+                    <span class="material-symbols-outlined">dataset</span>
+                </button>
+                <button class="nav-item" data-tab="history" title="History">
+                    <span class="material-symbols-outlined">history</span>
+                </button>
+            </div>
+
+            <div class="nav-bottom">
+                <button class="nav-item" id="themeToggle" title="Toggle Theme">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </button>
+            </div>
+
+            <!-- Developer Info -->
+            <div class="nav-footer">
+                <div class="social-links">
+                    <a href="https://github.com/shaheelhassan" target="_blank" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://behance.net/shaheelhassan" target="_blank" title="Behance">
+                        <i class="fa-brands fa-behance"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/shaheelhassan" target="_blank" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- Sidebar Configuration -->
+        <aside class="sidebar-panel">
+            <header class="panel-header">
+                <h2 id="panelTitle">Single Generator</h2>
+                <p>Configure your code properties</p>
+            </header>
+
+            <div class="panel-scroll">
+                <!-- Single Configuration -->
+                <div class="tab-content" id="single-panel">
+                    <div class="input-group">
+                        <label>Format</label>
+                        <select id="codeType">
+                            <optgroup label="QR Codes">
+                                <option value="qr">QR Code</option>
+                            </optgroup>
+                            <optgroup label="Barcodes">
+                                <option value="CODE128">Code 128</option>
+                                <option value="CODE39">Code 39</option>
+                                <option value="EAN13">EAN-13</option>
+                                <option value="UPC">UPC</option>
+                                <option value="ITF14">ITF-14</option>
+                        </select>
+                        </optgroup>
+                    </div>
+
+                    <div class="input-group" id="qrOptions">
+                        <label>QR Enhancements</label>
+                        <div class="options-row">
+                            <select id="errorLevel">
+                                <option value="L">L - 7% Error</option>
+                                <option value="M" selected>M - 15% Error</option>
+                                <option value="Q">Q - 25% Error</option>
+                                <option value="H">H - 30% Error</option>
+                            </select>
+                        </div>
+                        <div class="logo-upload-box" id="logoDrop">
+                            <span class="material-symbols-outlined">add_photo_alternate</span>
+                            <p>Overlay Logo</p>
+                            <input type="file" id="logoInput" accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Content Data</label>
+                        <textarea id="textContent" placeholder="Enter URL or text..."></textarea>
+                    </div>
+
+                    <div class="customization-grid">
+                        <div class="input-group">
+                            <label>Foreground</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="fgColor" value="#000000">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Background</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="bgColor" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Configuration -->
+                <div class="tab-content hidden" id="bulk-panel">
+                    <div class="upload-area" id="dropZone">
+                        <span class="material-symbols-outlined">cloud_upload</span>
+                        <p>Drop CSV File</p>
+                        <input type="file" id="csvInput" accept=".csv" hidden>
+                    </div>
+                    <div id="fileInfo" class="file-info hidden">
+                        <span class="material-symbols-outlined">sticky_note_2</span>
+                        <span id="fileName">data.csv</span>
+                        <button id="removeFile">×</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Generation Type</label>
+                        <select id="bulkCodeType">
+                            <option value="qr">QR Code</option>
+                            <option value="CODE128">Barcode (Code 128)</option>
+                            <option value="CODE39">Barcode (Code 39)</option>
+                            <option value="EAN13">Barcode (EAN-13)</option>
+                            <option value="UPC">Barcode (UPC)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Bulk Export Format</label>
+                        <select id="bulkExportFormat">
+                            <option value="png">Portable Network Graphics (.png)</option>
+                            <option value="jpg">Joint Photographic Group (.jpg)</option>
+                            <option value="svg">Scalable Vector Graphics (.svg)</option>
+                        </select>
+                    </div>
+                    <div class="bulk-instructions">
+                        <h4>CSV Requirements:</h4>
+                        <ul>
+                            <li>One column only</li>
+                            <li>No header required</li>
+                            <li>Max 500 entries</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- History Panel (Embedded in Sidebar) -->
+                <div class="tab-content hidden" id="history-panel">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem;">
+                        <h3 style="font-size: 0.9rem; font-weight: 700;">History</h3>
+                        <button class="btn btn-icon" id="clearHistoryBtn" title="Clear All History"
+                            style="width: 32px; height: 32px;">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">delete_sweep</span>
+                        </button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <p class="empty-text">Your history is clear</p>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="panel-footer">
+                <button class="btn btn-primary generate-btn" id="generateBtn">
+                    Generate Code
+                    <span class="material-symbols-outlined">bolt</span>
+                </button>
+            </footer>
+        </aside>
+
+        <!-- Main Viewport -->
+        <main class="main-viewport">
+            <div class="viewport-card glass">
+                <div class="preview-stage" id="previewContainer">
+                    <div class="stage-grid"></div>
+                    <div class="empty-stage">
+                        <div class="stage-icon">
+                            <span class="material-symbols-outlined">qr_code_scanner</span>
+                        </div>
+                        <h3>Ready to Generate</h3>
+                        <p>Configure options in the sidebar and click generate.</p>
+                    </div>
+                    <canvas id="qrCanvas" class="hidden"></canvas>
+                    <div id="barcodeContainer" class="hidden">
+                        <svg id="barcodeSvg"></svg>
+                    </div>
+                </div>
+
+                <!-- Action Footer Below Preview -->
+                <div class="viewport-actions hidden" id="exportActions">
+                    <div class="download-grid">
+                        <button class="btn btn-secondary" id="downloadPng">
+                            PNG
+                        </button>
+                        <button class="btn btn-secondary" id="downloadJpg">
+                            JPG
+                        </button>
+                        <button class="btn btn-secondary" id="downloadSvg">
+                            SVG
+                        </button>
+                        <button class="btn btn-secondary" id="downloadPdf">
+                            PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bulk Status (Overlay or Footer) -->
+                <div class="bulk-overlay hidden" id="bulkStatusArea">
+                    <div class="bulk-progress-card">
+                        <div class="progress-info">
+                            <h3>Processing CSV...</h3>
+                            <span id="processCount">0 / 0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <button class="btn btn-primary" id="downloadAllBtn" disabled>
+                            <span class="material-symbols-outlined">archive</span>
+                            Download ZIP Package
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Side Vertical Marquee -->
+        <div class="vertical-marquee">
+            <div class="marquee-content">
+                <span>DESIGN 🎨</span>
+                <span>CREATIVITY ✨</span>
+                <span>INNOVATION 🚀</span>
+                <span>DESIGN ⚡</span>
+                <span>CREATIVITY 💎</span>
+                <span>INNOVATION 💡</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <button class="nav-item active" data-tab="single">
+            <span class="material-symbols-outlined">description</span>
+            <span>Single</span>
+        </button>
+        <button class="nav-item" data-tab="bulk">
+            <span class="material-symbols-outlined">dataset</span>
+            <span>Bulk</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+            <span class="material-symbols-outlined">history</span>
+            <span>History</span>
+        </button>
+        <button class="nav-item" id="mobileThemeToggle">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <span>Theme</span>
+        </button>
+    </nav>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
